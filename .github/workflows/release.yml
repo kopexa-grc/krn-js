@@ -27,6 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created }}
+    permissions:
+      contents: read
+      # npm trusted publishing: npm signs in with the job's OIDC token.
+      id-token: write
     steps:
       - uses: actions/checkout@v7
 
@@ -35,12 +39,18 @@ jobs:
         with:
           version: 10
 
+      # No registry-url: setup-node would write an .npmrc with a placeholder
+      # token, which npm prefers over the OIDC token.
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "pnpm"
-          registry-url: "https://registry.npmjs.org"
+
+      # Trusted publishing needs npm 11.5.1 or newer; Node 22 ships npm 10.
+      # pnpm publish hands the upload to this npm.
+      - name: Update npm
+        run: npm install -g npm@^11.5.1
 
       - name: Install dependencies
         run: pnpm install
@@ -48,7 +58,7 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # No token: the trusted publisher on npmjs.com (kopexa-grc/krn-js,
+      # release.yml) lets this workflow publish.
       - name: Publish to npm
         run: pnpm publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
