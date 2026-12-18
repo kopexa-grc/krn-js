@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.3](https://github.com/kopexa-grc/krn-js/compare/v1.1.2...v1.1.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **ci:** publish to npm with trusted publishing instead of a token ([45ecaa2](https://github.com/kopexa-grc/krn-js/commit/45ecaa2f6fa34828299e880d9dd05854cc50498d))
+
 ## [1.1.2](https://github.com/kopexa-grc/krn-js/compare/v1.1.1...v1.1.2) (2026-11-15)
 
 
