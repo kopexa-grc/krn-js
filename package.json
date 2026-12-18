@@ -1,6 +1,6 @@
 {
   "name": "@kopexa/krn",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Kopexa Resource Names (KRN) - TypeScript implementation",
   "type": "module",
   "main": "./dist/index.cjs",
